@@ -1,0 +1,7 @@
+bots:
+  - name: browser-check
+    action: CHALLENGE
+    expression: "true"
+    challenge:
+      difficulty: 2
+      algorithm: fast

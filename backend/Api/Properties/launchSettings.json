@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Stenory.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:54574;http://localhost:54575"
+    }
+  }
+}

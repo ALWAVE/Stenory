@@ -1,0 +1,102 @@
+name: Test, build and deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test backend/Tests -c Release
+        env:
+          STENORY_TEST_DB: Host=localhost;Database=postgres;Username=postgres;Password=ci-only
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  images:
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    env:
+      RELEASE: ${{ github.sha }}
+      POSTGRES_PASSWORD: ci-only
+      COMPOSE_FILE: compose.yaml:compose.production.yaml
+      DOMAIN: localhost
+      API_KEY: ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - name: Smoke test
+        run: |
+          docker compose up -d --no-build --wait
+          docker compose exec -T proxy sh -c 'for i in $(seq 1 25); do wget -qO- http://api:8080/health && exit 0; sleep 2; done; exit 1'
+          docker compose exec -T proxy wget -qO /dev/null http://web:3000/
+          docker compose exec -T proxy wget -qO /dev/null --header="X-Stenory: 1" --post-data="" http://api:8080/api/auth/demo
+          curl -fsS -H 'X-Real-IP: 127.0.0.1' http://127.0.0.1:3001/ -o challenge.html
+          grep -q 'anubis_challenge' challenge.html
+      - if: always()
+        run: docker compose down -v
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: docker save "stonary-web:$RELEASE" "stonary-api:$RELEASE" | gzip > images.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: release
+          path: images.tar.gz
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: images
+    environment: production
+    concurrency: stonary-production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - name: Deploy tested images
+        env:
+          KEY: ${{ secrets.SSH_KEY }}
+          HOST: ${{ secrets.SSH_HOST }}
+          USERNAME: ${{ secrets.SSH_USER }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          target="$USERNAME@$HOST"
+          ssh "$target" 'test -s /opt/stonary/.env && docker load' < images.tar.gz
+          scp compose.yaml compose.production.yaml Caddyfile policy.yaml "$target:/opt/stonary/"
+          ssh "$target" "cd /opt/stonary && export RELEASE=$GITHUB_SHA COMPOSE_FILE=compose.yaml:compose.production.yaml && docker compose up -d --no-build --wait && docker compose exec -T proxy sh -c 'for i in \$(seq 1 25); do wget -qO- http://api:8080/health && exit 0; sleep 2; done; exit 1' && echo $GITHUB_SHA > .release"
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 4 "https://$HOST/" -o /dev/null

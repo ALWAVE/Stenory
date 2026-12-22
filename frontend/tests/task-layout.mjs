@@ -1,0 +1,54 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+const browser=await chromium.launch({channel:"chrome"});
+const base=process.env.STENORY_URL||"http://127.0.0.1:3118";
+try{
+ const p=await browser.newPage({viewport:{width:1500,height:940}});
+ p.setDefaultTimeout(9000);
+ p.setDefaultNavigationTimeout(45000);
+ await p.addInitScript(()=>localStorage.setItem("stenory.demo","1"));
+ await p.goto(base);
+ await p.locator("textarea").first().waitFor();
+ const id=await p.evaluate(()=>{
+ const d=JSON.parse(localStorage.getItem("stenory.v1"));
+ const m=d.meetings[0];
+ m.title="Распределение задач на неделю и планирование повторной встречи";
+ m.tags=["планирование","API авторизации","регистрация","Swagger","тестовый сервер","дизайн главной страницы"];
+ m.speakers=["Александр","Дмитрий","Максим","Артём","Екатерина"];
+ d.tasks=["Реализовать API авторизации","Заняться страницей регистрации","Разобраться с ошибками интеграции ИИ и устранить их","Настроить Docker Compose и развернуть тестовый сервер","Отправить новый дизайн главной страницы на согласование","Обновить документацию Swagger"].map((title,i)=>({...d.tasks[0],title,id:crypto.randomUUID(),assignee:m.speakers[i%5],status:i>3?"done":i===2?"progress":"todo",dueDate:i===3?null:d.tasks[i%3].dueDate,deadlineText:null}));
+ localStorage.setItem("stenory.v1",JSON.stringify(d));localStorage.setItem("theme","dark");
+ return m.id;
+ });
+ const button=name=>p.getByRole("button",{name,exact:true});
+ const pick=async (name,item)=>{await button(name).click();await p.getByRole("option",{name:item,exact:true}).click()};
+ const shot=async(name,w)=>{
+ await p.setViewportSize({width:w,height:910});
+ await p.evaluate(()=>document.fonts.ready);await p.mouse.move(1,1);await p.waitForTimeout(600);
+ await p.screenshot({path:"screenshots/"+name+".png"});
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".task,.taskFoot")].every(e=>e.scrollWidth<=e.clientWidth+1)),name);
+ };
+ await p.goto(base+"/tasks");
+ await p.locator(".task").first().waitFor();
+ await shot("task-review",1500);
+ await shot("task-compact",390);
+ await shot("task-small",320);
+ await p.locator(".taskFilters input").fill("Swagger");
+ await p.waitForFunction(()=>document.querySelectorAll(".task").length===1);
+ await p.locator(".taskFilters input").fill("");
+ await button("Фильтры").click();
+ await shot("task-filter-small",320);
+ await pick("Исполнитель","Александр"); await pick("Срочность","Сегодня и завтра");await pick("Срок","Сегодня");
+ await p.waitForFunction(()=>document.querySelectorAll(".task").length===1);
+ assert.match(await p.locator(".task").innerText(),/Реализовать/);
+ await button("Сбросить фильтры").click();
+ await p.waitForFunction(()=>document.querySelectorAll(".task").length===6);
+ await pick("Сортировка","По исполнителю");
+ await p.evaluate(()=>localStorage.setItem("theme","light"));
+ await p.reload();await p.locator(".task").first().waitFor();
+ await shot("tasks-light",1220);
+ await p.goto(base+"/meetings/"+id);
+ await button("Заметки").click();await p.locator(".notes textarea").fill("Сверить сроки с командой в пятницу.");
+ await shot("meeting-review",1240);
+ await shot("meeting-small",360);
+ console.log("OK");
+}finally{await browser.close()}

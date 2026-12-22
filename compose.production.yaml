@@ -1,0 +1,38 @@
+services:
+  db:
+    ports: !reset []
+  web:
+    ports: !reset []
+  api:
+    ports: !reset []
+    environment:
+      Guest__TrustedProxy: 172.29.73.254
+      Ai__ApiKey: ${API_KEY:?Set API_KEY on the server}
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web, api]
+    networks:
+      default:
+        ipv4_address: 172.29.73.254
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  gate:
+    image: ghcr.io/techarohq/anubis:v1.29.1
+    restart: unless-stopped
+    depends_on: [proxy]
+    environment:
+      BIND: ":8923"
+      TARGET: http://proxy:80
+      REDIRECT_DOMAINS: ${DOMAIN:-stenory.tech}
+      DIFFICULTY: "2"
+      POLICY_FNAME: /config/policy.yaml
+    ports: ["127.0.0.1:3001:8923"]
+    volumes:
+      - ./policy.yaml:/config/policy.yaml:ro
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.73.0/24
+          ip_range: 172.29.73.0/25

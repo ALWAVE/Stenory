@@ -1,0 +1,187 @@
+.planView {
+  container-type: inline-size;
+}
+.pricing {
+  width: min(980px, 100% - 60px);
+  text-align: center;
+  margin: clamp(34px, 7vh, 80px) auto;
+}
+.pricing h1 {
+  font-size: clamp(26px, 3.3cqw, 35px);
+  letter-spacing: -0.043em;
+  font-weight: 600;
+  margin-bottom: 23px;
+}
+.pricing .cb-well {
+  --cb-glass-3: var(--float);
+}
+.pricing .cb-well button {
+  min-width: 102px;
+}
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  text-align: left;
+  margin: 32px 0 18px;
+}
+.tiers article {
+  padding: 24px 23px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 3px 14px #00000005;
+  background: var(--float);
+}
+.tiers .pro {
+  border-color: color-mix(in srgb, var(--accent) 64%, var(--line));
+  box-shadow: 0 5px 25px -8px #b71d3017;
+  background: linear-gradient(
+    180deg,
+    light-dark(#fff6f6, #36282b),
+    var(--float) 165px
+  );
+}
+.tierName,
+.tierName > span,
+.feature,
+.pricing footer,
+.compare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tierName {
+  justify-content: space-between;
+  gap: 5px;
+  height: 29px;
+}
+.tierName :is(h2, h3) {
+  font-size: 20px;
+  font-weight: 570;
+  letter-spacing: -0.035em;
+}
+.pro :is(h2, h3) svg,
+.pro .feature svg {
+  color: var(--accent);
+}
+.tierName > span {
+  font-size: 11px;
+  font-weight: 540;
+  border-radius: 22px;
+  gap: 4px;
+  padding: 4px 8px;
+  color: light-dark(#ae2234, #ffa8b2);
+  background: light-dark(#ffe5e8, #602933);
+}
+.price {
+  margin-top: 24px;
+  line-height: 1.26;
+  font-size: 36px;
+  font-weight: 570;
+  letter-spacing: -0.055em;
+}
+.price small {
+  font-weight: 425;
+  font-size: 13px;
+  letter-spacing: -0.012em;
+}
+.bill,
+.pricing footer {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.tiers article button {
+  width: 100%;
+  margin: 22px 0 17px;
+  height: 38px;
+  border-radius: 11px;
+}
+.tiers article:not(.pro) button:enabled {
+  color: var(--bg);
+  background: var(--fg);
+}
+.tiers article button:disabled {
+  background: var(--soft);
+  opacity: 1;
+  color: var(--muted);
+}
+.feature {
+  font-size: 13px;
+  min-height: 34px;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+.feature b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.feature svg {
+  color: var(--muted);
+}
+.feature[data-included="false"],
+.pro .feature[data-included="false"] svg {
+  color: var(--muted);
+}
+.feature:nth-of-type(7) {
+  margin-top: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.compare {
+  margin: 0 auto 13px;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.compare:hover {
+  background: var(--hover);
+}
+.compare[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.pricing footer {
+  justify-content: center;
+  font-size: 12px;
+}
+@container (max-width:980px) {
+  .pricing {
+    width: calc(100% - 32px);
+  }
+  .tiers {
+    gap: 10px;
+  }
+  .tiers article {
+    padding: 19px 14px;
+  }
+  .feature {
+    font-size: 12px;
+    gap: 5px;
+    min-height: 37px;
+  }
+  .tierName :is(h2, h3) {
+    font-size: 18px;
+  }
+}
+@container (max-width:792px) {
+  .tiers {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+    margin-inline: auto;
+    gap: 18px;
+  }
+  .tiers article {
+    padding: 23px;
+  }
+  .feature {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .price {
+    margin-top: 15px;
+  }
+  .pricing {
+    margin-top: 30px;
+  }
+}

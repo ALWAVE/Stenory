@@ -1,0 +1,47 @@
+name: stenory
+services:
+  web:
+    image: stonary-web:${RELEASE:-local}
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:3118:3000"
+  api:
+    image: stonary-api:${RELEASE:-local}
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AllowedHosts: "api;localhost;127.0.0.1"
+      ConnectionStrings__Stenory: "Host=db;Database=stenory;Username=stenory;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+      Ai__ApiKey: ${API_KEY:-}
+      Ai__Model: ${AI_MODEL:-deepseek-v4-flash}
+      Limits__ProviderCallsPerDay: ${AI_DAILY_LIMIT:-5}
+      Guest__TrustedProxy: ${TRUSTED_PROXY:-}
+    ports:
+      - "127.0.0.1:15187:8080"
+    volumes:
+      - keys:/home/app/.aspnet/DataProtection-Keys
+  db:
+    restart: unless-stopped
+    image: postgres:17
+    environment:
+      POSTGRES_DB: stenory
+      POSTGRES_USER: stenory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:15487:5432"
+    volumes:
+      - stenory-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stenory -d stenory"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  keys:
+  stenory-data:
+

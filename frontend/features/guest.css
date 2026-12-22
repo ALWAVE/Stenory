@@ -1,0 +1,83 @@
+.shell header .guestJoin,
+.shell .focusView header > a.guestJoin {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 15px;
+  border-radius: 22px;
+  background: var(--fg);
+  color: var(--bg);
+}
+.shell header .guestJoin:hover {
+  opacity: 0.82;
+}
+.guestHint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.detail .guestHint {
+  text-align: left;
+}
+.guestUpgrade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+  padding: 16px 18px;
+  margin: 18px auto 0;
+}
+.guestUpgrade strong {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 560;
+}
+.guestUpgrade p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 4px 0 0;
+  text-wrap: pretty;
+}
+.guestUpgrade button {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: var(--fg);
+  color: var(--bg);
+}
+.guestUpgrade button:hover {
+  opacity: 0.82;
+}
+.guestUpgrade a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 570px) {
+  .guestUpgrade {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell .focusView header > a.guestJoin {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
