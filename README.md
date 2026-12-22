@@ -1,4 +1,4 @@
-# Stonary
+# Stenory
 
 [![CI](https://github.com/ALWAVE/Stonary/actions/workflows/checks.yml/badge.svg)](https://github.com/ALWAVE/Stonary/actions/workflows/checks.yml)
 
