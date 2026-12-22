@@ -98,5 +98,12 @@ jobs:
           target="$USERNAME@$HOST"
           ssh "$target" 'test -s /opt/stonary/.env && docker load' < images.tar.gz
           scp compose.yaml compose.production.yaml Caddyfile policy.yaml "$target:/opt/stonary/"
-          ssh "$target" "cd /opt/stonary && export RELEASE=$GITHUB_SHA COMPOSE_FILE=compose.yaml:compose.production.yaml && docker compose up -d --no-build --wait && docker compose exec -T proxy sh -c 'for i in \$(seq 1 25); do wget -qO- http://api:8080/health && exit 0; sleep 2; done; exit 1' && echo $GITHUB_SHA > .release"
+          ssh "$target" "RELEASE=$GITHUB_SHA bash -se" <<'REMOTE'
+            cd /opt/stonary
+            export COMPOSE_FILE=compose.yaml:compose.production.yaml
+            if test -f ingress.yaml; then export COMPOSE_FILE="$COMPOSE_FILE:ingress.yaml"; fi
+            docker compose up -d --no-build --wait
+            docker compose exec -T proxy sh -c 'for i in $(seq 1 25); do wget -qO- http://api:8080/health && exit 0; sleep 2; done; exit 1'
+            echo "$RELEASE" > .release
+          REMOTE
           curl -fsS --retry 15 --retry-all-errors --retry-delay 4 "https://$HOST/" -o /dev/null
