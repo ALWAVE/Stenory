@@ -90,7 +90,7 @@ export function Cover({
   return (
     <div className="coverPage" data-still={still}>
       <div className="coverNav">
-        <a href="#" aria-label="Stonary">
+        <a href="#" aria-label="Stenory">
           <Wordmark />
         </a>
         <div className="coverAnchors">
@@ -116,7 +116,7 @@ export function Cover({
         <CoverFlow />
         <div className="coverContent">
           <h1>
-            {t("Итоги встреч с", "Meeting notes with")} <span>Stonary</span>
+            {t("Итоги встреч с", "Meeting notes with")} <span>Stenory</span>
           </h1>
           <p>
             {t(
@@ -192,7 +192,7 @@ export function Cover({
       </div>
       <div className="coverBody" id="how">
         <section className="coverDemo">
-          <h2>{t("Как работает Stonary", "How Stonary works")}</h2>
+          <h2>{t("Как работает Stenory", "How Stenory works")}</h2>
           <a
             className="workspacePreview"
             href={preview}
@@ -209,8 +209,8 @@ export function Cover({
               height={1005}
               loading="lazy"
               alt={t(
-                "Главная Stonary с расшифровкой планёрки перед анализом",
-                "Stonary home with a planning transcript ready for analysis",
+                "Главная Stenory с расшифровкой планёрки перед анализом",
+                "Stenory home with a planning transcript ready for analysis",
               )}
             />
           </a>

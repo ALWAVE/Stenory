@@ -75,7 +75,7 @@ try {
   assert.equal((await api(replay, "auth/refresh", "POST")).status(), 401);
   await replay.close();
   assert.equal(await p.locator(".cookieNote").count(), 0);
-  assert.equal(await p.locator(".sideWordmark").textContent(), "Stonary");
+  assert.equal(await p.locator(".sideWordmark").textContent(), "Stenory");
   assert((await p.locator(".accountRow").innerText()).includes(creds.email));
   assert.equal(await p.getByText("Без ИИ").count(), 0);
   for (const theme of ["light", "dark"]) {

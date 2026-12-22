@@ -1,4 +1,4 @@
-# Stonary API
+# Stenory API
 
 Локальный MVP для одного экземпляра ASP.NET Core 10. PostgreSQL 17 запускается в Docker Compose. Интерфейс Next.js проксирует /api на 127.0.0.1:5187.
 

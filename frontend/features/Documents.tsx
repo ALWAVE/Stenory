@@ -7,9 +7,9 @@ const paragraphs = {
   privacy: [
     [
       "Что мы храним",
-      "Для входа Stonary хранит имя, адрес электронной почты, хеш пароля с солью и данные сессий. Встречи, заметки, расшифровки, результаты анализа и задачи хранятся в базе данных сервиса.",
+      "Для входа Stenory хранит имя, адрес электронной почты, хеш пароля с солью и данные сессий. Встречи, заметки, расшифровки, результаты анализа и задачи хранятся в базе данных сервиса.",
       "What we store",
-      "Stonary stores your name, email, salted password hash and session records for sign-in. Meetings, notes, transcripts, analyses and tasks are stored in the service database.",
+      "Stenory stores your name, email, salted password hash and session records for sign-in. Meetings, notes, transcripts, analyses and tasks are stored in the service database.",
     ],
     [
       "Как работает анализ",
@@ -39,9 +39,9 @@ const paragraphs = {
     ],
     [
       "Зачем нужны cookie",
-      "Cookie помогают Stonary узнавать вас после входа и сохранять доступ к встречам. Без них вход не будет работать. Рекламные cookie мы не используем.",
+      "Cookie помогают Stenory узнавать вас после входа и сохранять доступ к встречам. Без них вход не будет работать. Рекламные cookie мы не используем.",
       "Why we use cookies",
-      "Stonary uses cookies to keep you signed in and give you access to your meetings. Sign-in requires them. We do not use advertising cookies.",
+      "Stenory uses cookies to keep you signed in and give you access to your meetings. Sign-in requires them. We do not use advertising cookies.",
     ],
     [
       "Доступ к аккаунту",
@@ -63,7 +63,7 @@ const paragraphs = {
     ],
   ],
 };
-const key = "stonary.cookies.v1";
+const key = "stenory.cookies.v1";
 function DocumentDialog({
   page,
   en,

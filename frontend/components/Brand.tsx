@@ -4,7 +4,7 @@ export function BrandIcon() {
   return (
     <Image
       className="brandIcon"
-      src="/stonary-symbol.png"
+      src="/stenory-symbol.png"
       width={54}
       height={40}
       loading="eager"
@@ -15,9 +15,9 @@ export function BrandIcon() {
 
 export function Wordmark() {
   return (
-    <span className="stonaryMark">
+    <span className="stenoryMark">
       <BrandIcon />
-      Stonary
+      Stenory
     </span>
   );
 }

@@ -342,7 +342,7 @@ export function Recorder({
       )}
       {backup && (
         <div className="recBackup">
-          <AudioPlayer blob={backup} title="Stonary" />
+          <AudioPlayer blob={backup} title="Stenory" />
           <button
             className="btn"
             onClick={() => {

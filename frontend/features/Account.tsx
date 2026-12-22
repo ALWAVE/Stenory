@@ -6,9 +6,9 @@ import { Eye, EyeOff, LogOut } from "lucide-react";
 import { auth, ApiError, saveName, workspace } from "../services/api";
 
 function changedAccount(meetingId?: string) {
-  sessionStorage.removeItem("stonary.saveGuest");
-  sessionStorage.removeItem("stonary.guest");
-  sessionStorage.removeItem("stonary.guestDraft");
+  sessionStorage.removeItem("stenory.saveGuest");
+  sessionStorage.removeItem("stenory.guest");
+  sessionStorage.removeItem("stenory.guestDraft");
   sessionStorage.removeItem("draft");
   sessionStorage.removeItem("editor");
   localStorage.setItem("stenory.accountChanged", crypto.randomUUID());
@@ -51,7 +51,7 @@ export function Account({
   const [route, go] = useState(location.hash),
     [draft, change] = useState(() =>
       location.hash === "#register"
-        ? sessionStorage.getItem("stonary.guestDraft") || ""
+        ? sessionStorage.getItem("stenory.guestDraft") || ""
         : "",
     ),
     [naming, askName] = useState(false);
@@ -64,7 +64,7 @@ export function Account({
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  const guestId = sessionStorage.getItem("stonary.saveGuest") || undefined;
+  const guestId = sessionStorage.getItem("stenory.saveGuest") || undefined;
   const transferred = useRef<string | undefined>(undefined);
   const register = route === "#register";
   async function finish() {
@@ -86,8 +86,8 @@ export function Account({
           <h1>{t("Как вас называть?", "What should we call you?")}</h1>
           <p>
             {t(
-              "Так мы будем обращаться к вам в Stonary.",
-              "This is how we’ll greet you in Stonary.",
+              "Так мы будем обращаться к вам в Stenory.",
+              "This is how we’ll greet you in Stenory.",
             )}
           </p>
           <form
@@ -193,7 +193,7 @@ export function Account({
             } catch (e) {
               const code: string = e instanceof ApiError ? e.code : "";
               if (code === "guestExpired")
-                sessionStorage.removeItem("stonary.saveGuest");
+                sessionStorage.removeItem("stenory.saveGuest");
               fail(
                 code === "guestBusy"
                   ? t(

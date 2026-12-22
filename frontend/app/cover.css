@@ -1,5 +1,5 @@
-/* Stonary. Header and prompt composition adapted from 21st sections 01/02. */
-.stonaryMark,
+/* stenory. Header and prompt composition adapted from 21st sections 01/02. */
+.stenoryMark,
 .sideWordmark {
   display: inline-flex;
   align-items: center;
@@ -19,7 +19,7 @@
   object-fit: cover;
   transform: scale(1.13);
 }
-.stonaryMark {
+.stenoryMark {
   gap: 7px;
 }
 .shell .brand .sideWordmark {
@@ -71,7 +71,7 @@
   gap: 23px;
 }
 .coverNav a:not(.coverJoin):hover,
-.coverNav a:hover .stonaryMark {
+.coverNav a:hover .stenoryMark {
   color: var(--accent);
 }
 .coverJoin {
@@ -177,9 +177,9 @@
   width: min(1120px, 100%);
   min-width: 0;
   padding: 70px 24px clamp(155px, 18svh, 240px);
-  animation: stonary-reveal 0.65s ease-out;
+  animation: stenory-reveal 0.65s ease-out;
 }
-@keyframes stonary-reveal {
+@keyframes stenory-reveal {
   from {
     transform: translateY(12px);
     opacity: 0;
@@ -477,9 +477,9 @@
 }
 .welcomeScreen .accountStack {
   width: min(100%, 640px);
-  animation: stonary-reveal 0.35s ease-out;
+  animation: stenory-reveal 0.35s ease-out;
 }
-.welcomeScreen .stonaryMark {
+.welcomeScreen .stenoryMark {
   margin-bottom: 34px;
 }
 .welcomeScreen h1 {
@@ -562,7 +562,7 @@
     width: 95%;
     font-size: 13px;
   }
-  .coverNav .stonaryMark {
+  .coverNav .stenoryMark {
     font-size: 21px;
     gap: 4px;
   }
@@ -653,12 +653,12 @@
   .welcomeScreen:has(~ .cookieNote) {
     padding-top: 32px;
   }
-  .welcomeScreen .stonaryMark {
+  .welcomeScreen .stenoryMark {
     margin-bottom: 21px;
   }
 }
 @media (max-width: 355px) {
-  .coverNav .stonaryMark {
+  .coverNav .stenoryMark {
     font-size: 18px;
     gap: 2px;
   }

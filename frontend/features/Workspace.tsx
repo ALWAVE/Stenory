@@ -427,7 +427,7 @@ export default function Workspace() {
       <div className="boot">
         <div>
           <Wordmark />
-          <p>Нет связи с сервером Stonary</p>
+          <p>Нет связи с сервером Stenory</p>
           <button className="btn" onClick={() => location.reload()}>
             Повторить
           </button>
@@ -589,7 +589,7 @@ function Shell({ path }: { path: string }) {
                   }}
                 >
                   <BrandIcon />
-                  Stonary
+                  Stenory
                 </Link>
                 <button
                   className="icon"

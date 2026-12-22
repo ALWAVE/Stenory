@@ -55,7 +55,7 @@ export function useGuestWorkspace(
   const active =
     signedOut &&
     (path === "/demo" ||
-      (path !== "/" && sessionStorage.getItem("stonary.guest") === "1"));
+      (path !== "/" && sessionStorage.getItem("stenory.guest") === "1"));
   const [data, setData] = useState<Data>();
   const [text, change] = useState("");
   const [error, fail] = useState<Fault>();
@@ -65,11 +65,11 @@ export function useGuestWorkspace(
   function setDraft(value: string) {
     change(value);
     fail(undefined);
-    sessionStorage.setItem("stonary.guestDraft", value);
+    sessionStorage.setItem("stenory.guestDraft", value);
   }
   function enter(value: string, submit: boolean) {
-    sessionStorage.setItem("stonary.guest", "1");
-    setDraft(value || sessionStorage.getItem("stonary.guestDraft") || "");
+    sessionStorage.setItem("stenory.guest", "1");
+    setDraft(value || sessionStorage.getItem("stenory.guestDraft") || "");
     pending.current = submit ? value : null;
     setData(undefined);
     window.history.pushState(null, "", "/demo");
@@ -95,7 +95,7 @@ export function useGuestWorkspace(
     lock.current = true;
     setBusy(true);
     fail(undefined);
-    const source = input ?? sessionStorage.getItem("stonary.guestDraft") ?? "";
+    const source = input ?? sessionStorage.getItem("stenory.guestDraft") ?? "";
     change(source);
     let trial: Trial = { status: "Available", credits: 2, results: [] };
     if (input)
@@ -111,8 +111,8 @@ export function useGuestWorkspace(
         }
       }
       const latest = trial.results[0];
-      if (latest) sessionStorage.setItem("stonary.saveGuest", latest.meetingId);
-      else sessionStorage.removeItem("stonary.saveGuest");
+      if (latest) sessionStorage.setItem("stenory.saveGuest", latest.meetingId);
+      else sessionStorage.removeItem("stenory.saveGuest");
       if (
         awaitingResult &&
         latest &&
@@ -136,7 +136,7 @@ export function useGuestWorkspace(
   }
   useEffect(() => {
     if (!active) return;
-    sessionStorage.setItem("stonary.guest", "1");
+    sessionStorage.setItem("stenory.guest", "1");
     if (busy || (data && data.guest !== "Analyzing")) return;
     const timer = setTimeout(
       () => {

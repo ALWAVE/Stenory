@@ -11,7 +11,7 @@ for (const [width, height, theme] of [
     const p = await browser.newPage({ viewport: { width, height } });
     await p.addInitScript((theme) => {
       localStorage.setItem("theme", theme);
-      localStorage.setItem("stonary.cookies.v1", "1");
+      localStorage.setItem("stenory.cookies.v1", "1");
     }, theme);
     p.setDefaultTimeout(15000);
     p.on("pageerror", (error) => console.error(width, error.message));

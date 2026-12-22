@@ -6,7 +6,7 @@ for (const width of [1440, 390]) {
   try {
     const p = await browser.newPage({ viewport: { width, height: 900 } });
     await p.addInitScript(() =>
-      localStorage.setItem("stonary.cookies.v1", "1"),
+      localStorage.setItem("stenory.cookies.v1", "1"),
     );
     p.setDefaultTimeout(18000);
     p.setDefaultNavigationTimeout(45000);
