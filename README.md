@@ -1,6 +1,6 @@
 # Stenory
 
-[![CI](https://github.com/ALWAVE/Stonary/actions/workflows/checks.yml/badge.svg)](https://github.com/ALWAVE/Stonary/actions/workflows/checks.yml)
+[![CI](https://github.com/ALWAVE/Stenory/actions/workflows/checks.yml/badge.svg?branch=main&event=push)](https://github.com/ALWAVE/Stenory/actions/workflows/checks.yml)
 
 Stenory превращает расшифровку встречи в краткое резюме и список задач. Поручения можно отредактировать и отметить выполненными.
 
@@ -32,7 +32,9 @@ Next.js и React отвечают за редактор и список зада
 
 - Интерфейс — в каталоге `frontend` выполните `npm ci`, затем `npm test` (Node.js 22).
 - API — из корня запустите `./backend/Test.ps1` в PowerShell с .NET SDK 10 и Docker. Интеграционный тест использует временную PostgreSQL и имитацию ответа модели.
-- GitHub Actions запускает тесты, собирает образы и проверяет запуск сервисов. Деплой запускается вручную.
+- GitHub Actions запускает тесты, собирает образы и проверяет запуск сервисов. Вручную эти же проверки можно запустить через **Actions → Test, build and deploy → Run workflow**.
+
+Для деплоя выберите ветку `main` и включите **Deploy to production**. В **Settings → Environments → production** должны быть заданы секреты `SSH_HOST` (домен без схемы), `SSH_USER`, `SSH_KEY` и `SSH_KNOWN_HOSTS`. Без флажка workflow не подключается к серверу.
 
 ## Ограничения
 

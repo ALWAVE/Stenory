@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy to production after checks pass (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,17 +69,17 @@ jobs:
           grep -q 'anubis_challenge' challenge.html
       - if: always()
         run: docker compose down -v
-      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - if: inputs.deploy && github.ref == 'refs/heads/main'
         run: docker save "stonary-web:$RELEASE" "stonary-api:$RELEASE" | gzip > images.tar.gz
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: inputs.deploy && github.ref == 'refs/heads/main'
         with:
           name: release
           path: images.tar.gz
           retention-days: 1
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'
     needs: images
     environment: production
     concurrency: stonary-production
@@ -86,16 +91,26 @@ jobs:
           name: release
       - name: Deploy tested images
         env:
-          KEY: ${{ secrets.SSH_KEY }}
-          HOST: ${{ secrets.SSH_HOST }}
-          USERNAME: ${{ secrets.SSH_USER }}
-          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
+          missing=()
+          for name in SSH_KEY SSH_HOST SSH_USER SSH_KNOWN_HOSTS; do
+            if [[ -z "${!name//[[:space:]]/}" ]]; then
+              missing+=("$name")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing production secrets: ${missing[*]}. Configure them under Settings > Environments > production."
+            exit 1
+          fi
           umask 077
           mkdir -p ~/.ssh
-          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          target="$USERNAME@$HOST"
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          target="$SSH_USER@$SSH_HOST"
           ssh "$target" 'test -s /opt/stonary/.env && docker load' < images.tar.gz
           scp compose.yaml compose.production.yaml Caddyfile policy.yaml "$target:/opt/stonary/"
           ssh "$target" "RELEASE=$GITHUB_SHA bash -se" <<'REMOTE'
@@ -106,4 +121,4 @@ jobs:
             docker compose exec -T proxy sh -c 'for i in $(seq 1 25); do wget -qO- http://api:8080/health && exit 0; sleep 2; done; exit 1'
             echo "$RELEASE" > .release
           REMOTE
-          curl -fsS --retry 15 --retry-all-errors --retry-delay 4 "https://$HOST/" -o /dev/null
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 4 "https://$SSH_HOST/" -o /dev/null
