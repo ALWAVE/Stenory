@@ -1,5 +1,11 @@
 # Stenory
 
+![Рабочая область Stenory с полем для расшифровки встречи](docs/screenshots/workspace.png)
+
+![Главная страница Stenory с примерами встреч](docs/screenshots/landing.png)
+
+![Нижняя часть страницы Stenory AI с кнопкой «Попробовать бесплатно»](docs/screenshots/footer.png)
+
 [![CI](https://github.com/ALWAVE/Stenory/actions/workflows/checks.yml/badge.svg?branch=main&event=push)](https://github.com/ALWAVE/Stenory/actions/workflows/checks.yml)
 
 Stenory превращает расшифровку встречи в краткое резюме и список задач. Поручения можно отредактировать и отметить выполненными.
